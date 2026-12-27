@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Calc Suite</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="calc-app">
+    <header class="topbar">
+      <h1>Calc Suite</h1>
+      <div class="mode-switch">
+        <button data-mode="standard" class="active">Standard</button>
+        <button data-mode="scientific">Scientific</button>
+        <button data-mode="backend">API Eval</button>
+        <button data-mode="finance">Finance</button>
+      </div>
+    </header>
+
+    <section class="display">
+      <input id="expr" type="text" value="12 * (4 + 6)" autocomplete="off" />
+      <div id="result" class="result">0</div>
+    </section>
+
+    <section id="finance-panel" class="finance-panel" hidden>
+      <div class="fin-tabs">
+        <button data-fin="npv" class="active">NPV</button>
+        <button data-fin="cac">CAC Payback</button>
+      </div>
+      <div id="fin-npv" class="fin-form">
+        <label>Discount Rate <input id="npv-rate" type="number" step="0.01" value="0.10" /></label>
+        <label>Initial Investment <input id="npv-init" type="number" step="0.01" value="100000" /></label>
+        <label>Cash Flows <input id="npv-flows" type="text" value="30000, 40000, 50000, 60000" /></label>
+        <button id="run-npv" class="primary">Calculate & Save NPV</button>
+      </div>
+      <div id="fin-cac" class="fin-form" hidden>
+        <label>CAC ($) <input id="cac-val" type="number" step="0.01" value="12000" /></label>
+        <label>Monthly ARPA ($) <input id="cac-arpa" type="number" step="0.01" value="1500" /></label>
+        <label>Gross Margin (0–1) <input id="cac-gm" type="number" step="0.01" min="0.01" max="1" value="0.80" /></label>
+        <button id="run-cac" class="primary">Calculate & Save Payback</button>
+      </div>
+    </section>
+
+    <section class="keypad" id="keypad">
+      <button data-val="7">7</button><button data-val="8">8</button><button data-val="9">9</button><button data-val=" / ">÷</button>
+      <button data-val="4">4</button><button data-val="5">5</button><button data-val="6">6</button><button data-val=" * ">×</button>
+      <button data-val="1">1</button><button data-val="2">2</button><button data-val="3">3</button><button data-val=" - ">−</button>
+      <button data-val="0">0</button><button data-val=".">.</button><button id="eval-btn" class="primary">=</button><button data-val=" + ">+</button>
+    </section>
+
+    <section class="history-panel">
+      <div class="history-header"><h2>History</h2><button id="clear-history">Clear</button></div>
+      <ul id="history-list"></ul>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

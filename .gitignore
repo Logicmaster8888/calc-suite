@@ -1,0 +1,15 @@
+# Python
+py_engine/.venv/
+py_engine/__pycache__/
+*.pyc
+
+# Rails
+rails_api/log/
+rails_api/tmp/
+rails_api/storage/
+rails_api/db/*.sqlite3*
+rails_api/config/master.key
+rails_api/config/credentials.yml.enc
+
+# OS / Editor
+.DS_Store
