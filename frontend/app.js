@@ -20,8 +20,8 @@ document.querySelectorAll(".mode-switch button").forEach((btn) => {
     mode = btn.dataset.mode;
 
     const isFinance = mode === "finance";
-    financePanel.hidden = !isFinance;
-    keypadEl.hidden = isFinance;
+    if (financePanel) financePanel.hidden = !isFinance;
+    if (keypadEl) keypadEl.hidden = isFinance;
   });
 });
 
@@ -30,8 +30,8 @@ document.querySelectorAll(".fin-tabs button").forEach((btn) => {
     document.querySelectorAll(".fin-tabs button").forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
     const tab = btn.dataset.fin;
-    finNpvForm.hidden = tab !== "npv";
-    finCacForm.hidden = tab !== "cac";
+    if (finNpvForm) finNpvForm.hidden = tab !== "npv";
+    if (finCacForm) finCacForm.hidden = tab !== "cac";
   });
 });
 
@@ -106,7 +106,7 @@ async function evaluateExpression() {
   }
 }
 
-document.getElementById("run-npv").addEventListener("click", async () => {
+document.getElementById("run-npv")?.addEventListener("click", async () => {
   try {
     const rate = document.getElementById("npv-rate").value.trim();
     const initial_investment = document.getElementById("npv-init").value.trim();
@@ -134,7 +134,7 @@ document.getElementById("run-npv").addEventListener("click", async () => {
   }
 });
 
-document.getElementById("run-cac").addEventListener("click", async () => {
+document.getElementById("run-cac")?.addEventListener("click", async () => {
   try {
     const cac = document.getElementById("cac-val").value.trim();
     const monthly_arpa = document.getElementById("cac-arpa").value.trim();
